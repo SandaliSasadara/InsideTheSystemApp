@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c40d5414010c2e7499f253c9bbd4fe11, type: 3}
+  m_Name: Scene1_Lesson
+  m_EditorClassIdentifier: Assembly-CSharp::Lesson
+  title: Layered architecture
+  steps:
+  - subtitle: The customer taps Place order. The Presentation layer receives the
+      request. Its job is only to take input and show results.
+    codeLine: 1
+    stopIndex: 0
+  - subtitle: The Presentation layer makes no decisions. It hands the request down
+      to the Business layer.
+    codeLine: 2
+    stopIndex: 1
+  - subtitle: Rules live here. The Business layer checks the quantity is at least
+      1. This request passes.
+    codeLine: 5
+    stopIndex: 1
+  - subtitle: The Business layer builds the new Order.
+    codeLine: 6
+    stopIndex: 1
+  - subtitle: The Business layer never touches the database. It asks the Data Access
+      layer to save the order.
+    codeLine: 7
+    stopIndex: 2
+  - subtitle: The Data Access layer writes the order to the database.
+    codeLine: 10
+    stopIndex: 3
+  - subtitle: The result travels back up the same path, one layer at a time.
+    codeLine: 8
+    stopIndex: 1
+  - subtitle: The Presentation layer shows Order confirmed. The request is complete.
+    codeLine: 3
+    stopIndex: 0
