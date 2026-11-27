@@ -25,12 +25,13 @@ Each topic uses one running example, an online shop where a customer places an o
 | App screens (Figma) | 4 screens designed: Home, Lesson, Quiz, Progress. See `docs/` and the Figma link in `docs/links.txt`. The visual style is being updated. |
 | 3D models (Blender) | 5 models: three layer slabs, a database drum, a data packet. Source in `blender/assets.blend`, exports in `blender/exports/`. |
 | Unity project | Created with Unity 6.3 LTS. The 5 models are imported with correct scale and colour (`Assets/Models`). |
+| Scene 1 step-through | Working in the Unity editor: Next, Back and Reset move a packet through the layers, with a subtitle, a step counter and a collapsible C# code panel with line highlight. Not yet tested on a phone and not yet in AR. |
 | Scene 1 idea test | An interactive web mock-up (outside this repository) was used to test how the step-through should feel. |
 
 ## What is not done yet
 
 - AR placement on a real surface and the AR / 3D mode switch.
-- The step-through engine (code highlight, 3D steps and subtitles driven by the same step data).
+- Scenes 2 to 5, and the shared step engine for them (Scene 1 works in the editor).
 - Scenes 2 to 5 as 3D models, animations and interactions.
 - The quiz engine, saved scores and progress screen inside the app.
 - Narration, onboarding, privacy policy and safety message.
@@ -83,3 +84,7 @@ I used **Claude (Anthropic)** as a study and planning assistant for: outlining t
 | Quiz | Progress |
 |------|----------|
 | ![Quiz](docs/quiz.png) | ![Progress](docs/progress.png) |
+
+| Scene 1 step | Scene 1 code |
+|--------------|--------------|
+| ![Step](docs/scene1-step.png) | ![Code](docs/scene1-code.png) |
