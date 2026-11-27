@@ -26,7 +26,7 @@ Each topic uses one running example, an online shop where a customer places an o
 | 3D models (Blender) | 5 models: three layer slabs, a database drum, a data packet. Source in `blender/assets.blend`, exports in `blender/exports/`. |
 | Unity project | Created with Unity 6.3 LTS. The 5 models are imported with correct scale and colour (`Assets/Models`). |
 | Scene 1 step-through | Working in the Unity editor: Next, Back and Reset move a packet through the layers, with a subtitle, a step counter and a collapsible C# code panel with line highlight. Not yet tested on a phone and not yet in AR. |
-| Scene 1 idea test | An interactive web mock-up (outside this repository) was used to test how the step-through should feel. |
+
 
 ## What is not done yet
 
