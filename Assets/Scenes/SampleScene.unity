@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3ea7f3a11d870b348ae6212cf04e21aa, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 66c5f1960bfa8ba42813acc82a4c7bcd, type: 2}
     - target: {fileID: 919132149155446097, guid: 3ea7f3a11d870b348ae6212cf04e21aa, type: 3}
       propertyPath: m_Name
       value: Slab_DataAccess
@@ -488,6 +492,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 598eb221df8339543a17d612846ea65e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 198abc245f1001f49990823a4deeb4f9, type: 2}
     - target: {fileID: 919132149155446097, guid: 598eb221df8339543a17d612846ea65e, type: 3}
       propertyPath: m_Name
       value: Slab_Business
@@ -594,6 +602,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 30d34ef0edd98cc46a59f40db22f53ad, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 185248ae4184c6749b84bba92eaff4f7, type: 2}
     - target: {fileID: 919132149155446097, guid: 30d34ef0edd98cc46a59f40db22f53ad, type: 3}
       propertyPath: m_Name
       value: 'Packet '
@@ -651,6 +663,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f977abab6bcf0234fa19c9d8422771cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e0b1dfbe8246f274186024a06ca17b7b, type: 2}
     - target: {fileID: 919132149155446097, guid: f977abab6bcf0234fa19c9d8422771cb, type: 3}
       propertyPath: m_Name
       value: DB_Drum
@@ -708,6 +724,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 08338581abf42624fae7d22f8ad5bb73, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a0396a7f9b3dd564292c682f2179ef0d, type: 2}
     - target: {fileID: 919132149155446097, guid: 08338581abf42624fae7d22f8ad5bb73, type: 3}
       propertyPath: m_Name
       value: Slab_Presentation
