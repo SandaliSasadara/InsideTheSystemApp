@@ -87,4 +87,4 @@ I used **Claude (Anthropic)** as a study and planning assistant for: outlining t
 
 | Scene 1 step | Scene 1 code |
 |--------------|--------------|
-| ![Step](docs/scene1-step.png) | ![Code](docs/scene1-code.png) |
+| ![Step](docs/scene1-step.png.png) | ![Code](docs/scene1-code.png.png) |
