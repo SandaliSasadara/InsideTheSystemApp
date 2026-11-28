@@ -17,16 +17,27 @@ public class PlaceOnPlane : MonoBehaviour
 
     void Update()
     {
+        bool pressed = false;
+        bool overUI = false;
+        Vector2 pos = Vector2.zero;
+
         var screen = Touchscreen.current;
-        if (screen == null) return;
-        var touch = screen.primaryTouch;
-        if (!touch.press.wasPressedThisFrame) return;
+        if (screen != null && screen.primaryTouch.press.wasPressedThisFrame)
+        {
+            pressed = true;
+            pos = screen.primaryTouch.position.ReadValue();
+            overUI = EventSystem.current != null &&
+                     EventSystem.current.IsPointerOverGameObject(screen.primaryTouch.touchId.ReadValue());
+        }
+        else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            pressed = true;
+            pos = Mouse.current.position.ReadValue();
+            overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        }
 
-        // ignore taps that land on the UI buttons
-        if (EventSystem.current != null &&
-            EventSystem.current.IsPointerOverGameObject(touch.touchId.ReadValue())) return;
+        if (!pressed || overUI) return;
 
-        Vector2 pos = touch.position.ReadValue();
         if (raycastManager.Raycast(pos, hits, TrackableType.PlaneWithinPolygon))
         {
             Pose pose = hits[0].pose;
