@@ -1,36 +1,17 @@
-using System.Collections;
 using UnityEngine;
 
 public class PacketMover : MonoBehaviour
 {
     public Transform[] points;
-    public float speed = 3f;
-    public bool demo = false;
-    Vector3 target;
+    public float speed = 0.35f;
+    int targetIndex = 0;
 
-    void Awake() { target = transform.position; }
-
-    void Start()
-    {
-        if (demo) StartCoroutine(Demo());
-    }
-
-    public void MoveTo(int index)
-    {
-        target = points[index].position;
-    }
+    public void MoveTo(int index) { targetIndex = index; }
 
     void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
-    }
-
-    IEnumerator Demo()
-    {
-        for (int i = 0; i < points.Length; i++)
-        {
-            MoveTo(i);
-            yield return new WaitForSeconds(1.5f);
-        }
+        if (points == null || points.Length == 0) return;
+        transform.position = Vector3.MoveTowards(
+            transform.position, points[targetIndex].position, speed * Time.deltaTime);
     }
 }
