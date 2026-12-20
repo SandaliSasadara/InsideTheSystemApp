@@ -2630,7 +2630,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 0}
+  m_PlanePrefab: {fileID: 4569460246297967654, guid: 5050ab4b5869ec14f85672479a6917ac, type: 3}
   m_DetectionMode: 1
 --- !u!114 &1079017500
 MonoBehaviour:
@@ -2678,6 +2678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceOnPlane
   raycastManager: {fileID: 1079017498}
+  planeManager: {fileID: 1079017499}
   systemRoot: {fileID: 1055144300}
   scale: 0.25
 --- !u!1 &1098145759 stripped

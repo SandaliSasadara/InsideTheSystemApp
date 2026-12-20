@@ -8,6 +8,7 @@ using UnityEngine.XR.ARSubsystems;
 public class PlaceOnPlane : MonoBehaviour
 {
     public ARRaycastManager raycastManager;
+    public ARPlaneManager planeManager;
     public Transform systemRoot;
     public float scale = 0.25f;
     bool placed = false;
@@ -20,6 +21,13 @@ public class PlaceOnPlane : MonoBehaviour
     {
         placed = false;
         systemRoot.gameObject.SetActive(false);
+        SetPlanesVisible(true);
+    }
+
+    void SetPlanesVisible(bool on)
+    {
+        planeManager.enabled = on;
+        foreach (var p in planeManager.trackables) p.gameObject.SetActive(on);
     }
 
     void Update()
@@ -53,6 +61,7 @@ public class PlaceOnPlane : MonoBehaviour
             systemRoot.localScale = Vector3.one * scale;
             systemRoot.gameObject.SetActive(true);
             placed = true;
+            SetPlanesVisible(false);
         }
     }
 }
