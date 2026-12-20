@@ -75,16 +75,3 @@ Unity 6 with AR Foundation (planned), C#, Blender, Figma, Git and GitHub.
 
 I used **Claude (Anthropic)** as a study and planning assistant for: outlining the topics and scenes, drafting the content design document (scene steps, C# examples and quiz questions). I also made four AI-generated images as visual style references only. They are not part of the app. I will check the technical content against the course notes and recommended books (for example Gamma et al., 1994; Bass et al., 2021; Lewis and Fowler, 2014) before user testing.
 
-## Screenshots
-
-| Home | Lesson |
-|------|--------|
-| ![Home](docs/home.png) | ![Lesson](docs/lesson.png) |
-
-| Quiz | Progress |
-|------|----------|
-| ![Quiz](docs/quiz.png) | ![Progress](docs/progress.png) |
-
-| Scene 1 step | Scene 1 code |
-|--------------|--------------|
-| ![Step](docs/scene1-step.png.png) | ![Code](docs/scene1-code.png.png) |
