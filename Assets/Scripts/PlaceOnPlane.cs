@@ -10,17 +10,23 @@ public class PlaceOnPlane : MonoBehaviour
     public ARRaycastManager raycastManager;
     public ARPlaneManager planeManager;
     public Transform systemRoot;
+    public GameObject moveButton;
     public float scale = 0.25f;
     bool placed = false;
 
     static readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
-    void Start() { systemRoot.gameObject.SetActive(false); }
+    void Start()
+    {
+        systemRoot.gameObject.SetActive(false);
+        if (moveButton != null) moveButton.SetActive(false);
+    }
 
     public void ResetPlacement()
     {
         placed = false;
         systemRoot.gameObject.SetActive(false);
+        if (moveButton != null) moveButton.SetActive(false);
         SetPlanesVisible(true);
     }
 
@@ -61,6 +67,7 @@ public class PlaceOnPlane : MonoBehaviour
             systemRoot.localScale = Vector3.one * scale;
             systemRoot.gameObject.SetActive(true);
             placed = true;
+            if (moveButton != null) moveButton.SetActive(true);
             SetPlanesVisible(false);
         }
     }

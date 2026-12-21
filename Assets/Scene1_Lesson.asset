@@ -42,3 +42,39 @@ MonoBehaviour:
   - subtitle: The Presentation layer shows Order confirmed. The request is complete.
     codeLine: 3
     stopIndex: 0
+  parts:
+  - objectName: Slab_Presentation
+    title: Presentation layer
+    colour: {r: 0.23137255, g: 0.50980395, b: 0.8392157, a: 1}
+    summary: Takes input from the user and shows results.
+    represents: The screen the customer sees.
+    changesWhen: A page design changes.
+    example: The Place order button and the confirmation message.
+  - objectName: Slab_Business
+    title: Business layer
+    colour: {r: 0.49411765, g: 0.35686275, b: 0.76862746, a: 1}
+    summary: Holds the shop's rules, like checking the quantity.
+    represents: The decisions of the system.
+    changesWhen: A rule changes, like a new discount.
+    example: Rejecting an order with quantity 0.
+  - objectName: "Slab_DataAccess\t"
+    title: Data Access layer
+    colour: {r: 0.24705882, g: 0.6392157, b: 0.49803922, a: 1}
+    summary: Reads and writes data for the layers above.
+    represents: The go-between for the database.
+    changesWhen: The database changes, like SQL Server to PostgreSQL.
+    example: Saving a new order as a row.
+  - objectName: DB_Drum
+    title: Database
+    colour: {r: 0.8784314, g: 0.5411765, b: 0.23529412, a: 1}
+    summary: Stores the data permanently.
+    represents: The shop's saved orders.
+    changesWhen: A new column is added.
+    example: The Orders table.
+  - objectName: Packet
+    title: Data packet
+    colour: {r: 0.101960786, g: 0.654902, b: 0.7882353, a: 1}
+    summary: Carries the request down and the answer back up.
+    represents: A message between parts of the system.
+    changesWhen: 'Its contents change at each step: first the request, then the response.'
+    example: The Place order request.

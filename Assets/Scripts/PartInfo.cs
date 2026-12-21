@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using TMPro;
 
 public class PartInfo : MonoBehaviour
@@ -8,6 +9,7 @@ public class PartInfo : MonoBehaviour
     public GameObject card;
     public TMP_Text title;
     public TMP_Text body;
+    public Image chip;
     public Camera cam;
 
     void Update()
@@ -37,37 +39,52 @@ public class PartInfo : MonoBehaviour
             Show(hit.collider.gameObject.name);
     }
 
+    string Fmt(string a, string b, string l3, string c)
+    {
+        string h = "<color=#5B6573><size=70%>";
+        return h + "WHAT IT DOES</size></color>\n" + a + "\n\n"
+             + h + "WHAT IT REPRESENTS</size></color>\n" + b + "\n\n"
+             + h + l3 + "</size></color>\n" + c;
+    }
+
     void Show(string part)
     {
-        string t, b;
+        string t, b; Color col;
         switch (part)
         {
             case "Slab_Presentation":
-                t = "Presentation layer";
-                b = "<b>What it does</b>\nTakes input from the user and shows results.\n\n<b>What it represents</b>\nThe screen the customer sees.\n\n<b>Changes when</b>\nThe design of a page changes.";
+                t = "Presentation layer"; col = Hex("3B82D6");
+                b = Fmt("Takes input and shows results.", "The screen the customer sees.", "CHANGES WHEN", "A page design changes.");
                 break;
             case "Slab_Business":
-                t = "Business layer";
-                b = "<b>What it does</b>\nHolds the shop's rules, like checking the quantity is at least 1.\n\n<b>What it represents</b>\nThe decisions of the system.\n\n<b>Changes when</b>\nA rule changes, like a new discount.";
+                t = "Business layer"; col = Hex("7E5BC4");
+                b = Fmt("Holds the shop's rules, like checking the quantity.", "The decisions of the system.", "CHANGES WHEN", "A rule changes, like a discount.");
                 break;
             case "Slab_DataAccess":
-                t = "Data Access layer";
-                b = "<b>What it does</b>\nReads and writes data for the layers above.\n\n<b>What it represents</b>\nThe go-between for the database.\n\n<b>Changes when</b>\nThe database changes, like SQL Server to PostgreSQL.";
+                t = "Data Access layer"; col = Hex("3FA37F");
+                b = Fmt("Reads and writes data for the layers above.", "The go-between for the database.", "CHANGES WHEN", "The database changes.");
                 break;
             case "DB_Drum":
-                t = "Database";
-                b = "<b>What it does</b>\nStores the data permanently.\n\n<b>What it represents</b>\nThe shop's saved orders.\n\n<b>Changes when</b>\nA new column is added.";
+                t = "Database"; col = Hex("E08A3C");
+                b = Fmt("Stores the data permanently.", "The shop's saved orders.", "CHANGES WHEN", "A new column is added.");
                 break;
             case "Packet":
-                t = "Data packet";
-                b = "<b>What it does</b>\nCarries the request down through the layers and the answer back up.\n\n<b>What it represents</b>\nA message travelling between parts of the system.\n\n<b>In this lesson</b>\nThe Place order request.";
+                t = "Data packet"; col = Hex("1AA7C9");
+                b = Fmt("Carries the request down and the answer back up.", "A message between parts of the system.", "IN THIS LESSON", "The Place order request.");
                 break;
             default:
                 return;
         }
         title.text = t;
         body.text = b;
+        if (chip != null) chip.color = col;
         card.SetActive(true);
+    }
+
+    static Color Hex(string h)
+    {
+        ColorUtility.TryParseHtmlString("#" + h, out Color c);
+        return c;
     }
 
     public void Close() { card.SetActive(false); }
