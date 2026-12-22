@@ -1811,7 +1811,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -560}
-  m_SizeDelta: {x: 1000, y: 360}
+  m_SizeDelta: {x: 1000, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &862299914
 MonoBehaviour:
@@ -1863,6 +1863,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c194f59b132396847ac14daf213e72c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodePanel
+  lesson: {fileID: 11400000, guid: 7063c292d6fcb8e45a3ca4be40ad4af2, type: 2}
   text: {fileID: 1638474103}
 --- !u!1 &881226956
 GameObject:
@@ -3757,7 +3758,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 940, y: 320}
+  m_SizeDelta: {x: 940, y: 360}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1638474103
 MonoBehaviour:

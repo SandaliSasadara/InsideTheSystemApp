@@ -1,44 +1,51 @@
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using TMPro;
 
 public class CodePanel : MonoBehaviour
 {
+    public Lesson lesson;
     public TMP_Text text;
 
-    static readonly string[] files = { "OrdersController.cs", "OrderService.cs", "OrderRepository.cs" };
+    class Row { public int n; public string file, code, plain; }
+    List<Row> rows;
 
-    // line number, file index, code (shortened for the phone screen)
-    static readonly (int n, int f, string t)[] code =
+    void Parse()
     {
-        (1, 0, "PlaceOrder(OrderRequest req)"),
-        (2, 0, "var order = _service.Place(req);"),
-        (3, 0, "return Ok(order);"),
-        (4, 1, "Order Place(OrderRequest req)"),
-        (5, 1, "if (req.Quantity <= 0) throw ..."),
-        (6, 1, "var order = new Order(...);"),
-        (7, 1, "_repo.Save(order);"),
-        (8, 1, "return order;"),
-        (9, 2, "void Save(Order o)"),
-        (10, 2, "_db.Orders.Add(o); _db.SaveChanges();")
-    };
+        rows = new List<Row>();
+        foreach (string line in lesson.codeData.Split('\n'))
+        {
+            string[] p = line.Trim().Split('|');
+            if (p.Length < 3 || !int.TryParse(p[0].Trim(), out int n)) continue;
+            rows.Add(new Row
+            {
+                n = n,
+                file = p[1].Trim(),
+                code = p[2].Trim(),
+                plain = p.Length > 3 ? p[3].Trim() : ""
+            });
+        }
+    }
 
     public void Show(int codeLine)
     {
-        int file = 0;
-        foreach (var c in code) if (c.n == codeLine) file = c.f;
+        if (rows == null) Parse();
+        Row cur = rows.Find(r => r.n == codeLine);
+        if (cur == null) { text.text = ""; return; }
 
         var sb = new StringBuilder();
-        sb.AppendLine("<color=#9DB2C8>" + files[file] + "</color>");
-        foreach (var c in code)
+        sb.AppendLine("<color=#9DB2C8>" + cur.file + "</color>");
+        foreach (var r in rows)
         {
-            if (c.f != file) continue;
-            string line = c.n.ToString().PadLeft(2) + "  <noparse>" + c.t + "</noparse>";
-            if (c.n == codeLine)
-                sb.AppendLine("<color=#FFE98A><b>> " + line + "</b></color>");
-            else
-                sb.AppendLine("  " + line);
+            if (r.file != cur.file) continue;
+            string line = r.n.ToString().PadLeft(2) + "  <noparse>" + r.code + "</noparse>";
+            sb.AppendLine(r.n == codeLine
+                ? "<color=#FFE98A><b>> " + line + "</b></color>"
+                : "  " + line);
         }
+        if (cur.plain != "")
+            sb.AppendLine("\n<size=75%><color=#9DB2C8>In plain words: " + cur.plain + "</color></size>");
         text.text = sb.ToString();
     }
 }

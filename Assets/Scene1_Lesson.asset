@@ -78,3 +78,32 @@ MonoBehaviour:
     represents: A message between parts of the system.
     changesWhen: 'Its contents change at each step: first the request, then the response.'
     example: The Place order request.
+  codeData: '1|OrdersController.cs|PlaceOrder(OrderRequest req)|The controller receives
+    the Place order request.
+
+    2|OrdersController.cs|var order = _service.Place(req);|It
+    hands the request to the business layer.
+
+    3|OrdersController.cs|return Ok(order);|It
+    sends the confirmation back to the user.
+
+    4|OrderService.cs|Order Place(OrderRequest
+    req)|The business layer starts placing the order.
+
+    5|OrderService.cs|if
+    (req.Quantity <= 0) throw ...|Stops the order if the quantity is 0 or less.
+
+    6|OrderService.cs|var
+    order = new Order(...);|Creates the new order.
+
+    7|OrderService.cs|_repo.Save(order);|Asks
+    the data layer to save it.
+
+    8|OrderService.cs|return order;|Returns the
+    finished order.
+
+    9|OrderRepository.cs|void Save(Order o)|The data layer
+    receives the order to save.
+
+    10|OrderRepository.cs|_db.Orders.Add(o); _db.SaveChanges();|Writes
+    the order into the database.'

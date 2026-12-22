@@ -26,4 +26,5 @@ public class Lesson : ScriptableObject
     public string title;
     public LearningStep[] steps;
     public PartData[] parts;
+    [TextArea(12, 30)] public string codeData;
 }
