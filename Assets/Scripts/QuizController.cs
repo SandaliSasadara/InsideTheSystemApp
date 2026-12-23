@@ -75,8 +75,8 @@ public class QuizController : MonoBehaviour
             Tint(q.correct, "D6F0DF");
             if (!right) Tint(selected, "F9DAD5");
             feedbackText.text = right
-                ? "<b>✓ Correct.</b> " + q.explanation
-                : "<b>✕ Not quite.</b> The answer is " + "ABCD"[q.correct] + ". " + q.explanation;
+            ? "<color=#1E7B45><b>Correct.</b></color> " + q.explanation
+            : "<color=#B3321F><b>Not quite.</b></color> The answer is " + "ABCD"[q.correct] + ". " + q.explanation;
             checkedAnswer = true;
             checkLabel.text = index == questions.Count - 1 ? "See my score" : "Next question";
         }
