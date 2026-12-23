@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22a7556d866699d4eac82557effffeed, type: 3}
+  m_Name: Scene1_Quiz
+  m_EditorClassIdentifier: Assembly-CSharp::Quiz
+  title: Layered architecture
+  saveKey: Scene1_Best
+  questionData: 'Where should the rule "quantity must be at least 1" live?|Presentation
+    layer|Business layer|Data Access layer|Database only|B|Business rules belong
+    in the Business layer, so every caller gets the same check.
+
+    Which order
+    does a request pass through the layers?|Presentation, Business, Data Access,
+    Database|Business, Presentation, Database, Data Access|Database, Data Access,
+    Business, Presentation|Data Access, Business, Database, Presentation|A|Each layer
+    calls the one directly below it, and the answer comes back up the same way.
+
+    A
+    controller contains _db.Orders.Add(order); What is wrong?|Nothing is wrong|It
+    skips the Business layer, so the rules can be bypassed|The Database layer is
+    missing|Orders cannot be added|B|The Presentation layer should call the Business
+    layer, not the database directly.
+
+    The shop moves from SQL Server to PostgreSQL.
+    Which layer needs code changes in a well-layered design?|Presentation|Business|Data
+    Access|All three|C|Only the Data Access layer knows how to talk to the database.
+
+    A
+    request arrives with Quantity = -3. Where does it stop?|Presentation layer|Business
+    layer|Data Access layer|Database|B|The Business layer rejects it, so it never
+    reaches the database.
+
+    Which is a real cost of adding more layers?|Code
+    can never change|Extra calls between layers add overhead and complexity|The database
+    becomes slower to install|There is no cost|B|Layers separate concerns but add
+    indirection, so small systems may not need many.'
