@@ -13,6 +13,7 @@ public class PlaceOnPlane : MonoBehaviour
     public GameObject moveButton;
     public float scale = 0.25f;
     bool placed = false;
+    public static int placedFrame = -10;
 
     static readonly List<ARRaycastHit> hits = new List<ARRaycastHit>();
 
@@ -67,6 +68,7 @@ public class PlaceOnPlane : MonoBehaviour
             systemRoot.localScale = Vector3.one * scale;
             systemRoot.gameObject.SetActive(true);
             placed = true;
+            placedFrame = Time.frameCount;
             if (moveButton != null) moveButton.SetActive(true);
             SetPlanesVisible(false);
         }

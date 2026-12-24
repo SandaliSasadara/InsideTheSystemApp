@@ -22,7 +22,7 @@ public class HomeController : MonoBehaviour
         foreach (var c in cards)
         {
             var label = c.button.GetComponentInChildren<TMP_Text>();
-            bool ready = !string.IsNullOrEmpty(c.sceneName);
+            bool ready = !string.IsNullOrWhiteSpace(c.sceneName);
             string status;
             if (!ready) status = "Coming soon";
             else if (PlayerPrefs.HasKey(c.saveKey)) status = "Best quiz: " + PlayerPrefs.GetInt(c.saveKey) + " of " + c.total;
@@ -32,7 +32,7 @@ public class HomeController : MonoBehaviour
             c.button.interactable = ready;
             if (ready)
             {
-                string s = c.sceneName;
+                string s = c.sceneName.Trim();
                 c.button.onClick.AddListener(() => SceneManager.LoadScene(s));
             }
         }

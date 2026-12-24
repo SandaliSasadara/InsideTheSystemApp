@@ -40,6 +40,7 @@ public class PartCardController : MonoBehaviour
         }
 
         if (!pressed || overUI) return;
+        if (Time.frameCount <= PlaceOnPlane.placedFrame + 1) return;
 
         Camera c = cam != null ? cam : Camera.main;
         var hits = Physics.RaycastAll(c.ScreenPointToRay(pos));
