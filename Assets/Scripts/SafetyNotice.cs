@@ -7,6 +7,8 @@ public class SafetyNotice : MonoBehaviour
 
     void Start() { panel.SetActive(PlayerPrefs.GetInt(Key, 0) == 0); }
 
+    public void Show() { panel.SetActive(true); }
+
     public void Accept()
     {
         PlayerPrefs.SetInt(Key, 1);
