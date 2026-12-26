@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c40d5414010c2e7499f253c9bbd4fe11, type: 3}
+  m_Name: Scene2_Lesson
+  m_EditorClassIdentifier: Assembly-CSharp::Lesson
+  title: Layered architecture
+  steps:
+  - subtitle: The customer taps Place order. The Presentation layer receives the
+      request. Its job is only to take input and show results.
+    codeLine: 1
+    stopIndex: 0
+  - subtitle: The Presentation layer makes no decisions. It hands the request down
+      to the Business layer.
+    codeLine: 2
+    stopIndex: 1
+  - subtitle: Rules live here. The Business layer checks the quantity is at least
+      1. This request passes.
+    codeLine: 5
+    stopIndex: 1
+  - subtitle: The Business layer builds the new Order.
+    codeLine: 6
+    stopIndex: 1
+  - subtitle: The Business layer never touches the database. It asks the Data Access
+      layer to save the order.
+    codeLine: 7
+    stopIndex: 2
+  - subtitle: The Data Access layer writes the order to the database.
+    codeLine: 10
+    stopIndex: 3
+  - subtitle: The result travels back up the same path, one layer at a time.
+    codeLine: 8
+    stopIndex: 1
+  - subtitle: The Presentation layer shows Order confirmed. The request is complete.
+    codeLine: 3
+    stopIndex: 0
+  parts:
+  - objectName: Slab_Presentation
+    title: Presentation layer
+    colour: {r: 0.23137255, g: 0.50980395, b: 0.8392157, a: 1}
+    summary: Takes input from the user and shows results.
+    represents: The screen the customer sees.
+    changesWhen: A page design changes.
+    example: The Place order button and the confirmation message.
+  - objectName: Slab_Business
+    title: Business layer
+    colour: {r: 0.49411765, g: 0.35686275, b: 0.76862746, a: 1}
+    summary: Holds the shop's rules, like checking the quantity.
+    represents: The decisions of the system.
+    changesWhen: A rule changes, like a new discount.
+    example: Rejecting an order with quantity 0.
+  - objectName: "Slab_DataAccess\t"
+    title: Data Access layer
+    colour: {r: 0.24705882, g: 0.6392157, b: 0.49803922, a: 1}
+    summary: Reads and writes data for the layers above.
+    represents: The go-between for the database.
+    changesWhen: The database changes, like SQL Server to PostgreSQL.
+    example: Saving a new order as a row.
+  - objectName: DB_Drum
+    title: Database
+    colour: {r: 0.8784314, g: 0.5411765, b: 0.23529412, a: 1}
+    summary: Stores the data permanently.
+    represents: The shop's saved orders.
+    changesWhen: A new column is added.
+    example: The Orders table.
+  - objectName: Packet
+    title: Data packet
+    colour: {r: 0.101960786, g: 0.654902, b: 0.7882353, a: 1}
+    summary: Carries the request down and the answer back up.
+    represents: A message between parts of the system.
+    changesWhen: 'Its contents change at each step: first the request, then the response.'
+    example: The Place order request.
+  codeData: '1|OrdersController.cs|PlaceOrder(OrderRequest req)|The controller receives
+    the Place order request.
+
+    2|OrdersController.cs|var order = _service.Place(req);|It
+    hands the request to the business layer.
+
+    3|OrdersController.cs|return Ok(order);|It
+    sends the confirmation back to the user.
+
+    4|OrderService.cs|Order Place(OrderRequest
+    req)|The business layer starts placing the order.
+
+    5|OrderService.cs|if (req.Quantity
+    <= 0) throw ...|Stops the order if the quantity is 0 or less.
+
+    6|OrderService.cs|var
+    order = new Order(...);|Creates the new order.
+
+    7|OrderService.cs|_repo.Save(order);|Asks
+    the data layer to save it.
+
+    8|OrderService.cs|return order;|Returns the finished
+    order.
+
+    9|OrderRepository.cs|void Save(Order o)|The data layer receives the
+    order to save.
+
+    10|OrderRepository.cs|_db.Orders.Add(o); _db.SaveChanges();|Writes
+    the order into the database.'
