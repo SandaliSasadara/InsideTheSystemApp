@@ -12,72 +12,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c40d5414010c2e7499f253c9bbd4fe11, type: 3}
   m_Name: Scene2_Lesson
   m_EditorClassIdentifier: Assembly-CSharp::Lesson
-  title: Layered architecture
+  title: MVC
   steps:
-  - subtitle: The customer taps Place order. The Presentation layer receives the
-      request. Its job is only to take input and show results.
-    codeLine: 1
-    stopIndex: 0
-  - subtitle: The Presentation layer makes no decisions. It hands the request down
-      to the Business layer.
+  - subtitle: The user taps Place order. The Controller receives the request. It
+      reads the input and coordinates the work.
     codeLine: 2
     stopIndex: 1
-  - subtitle: Rules live here. The Business layer checks the quantity is at least
-      1. This request passes.
-    codeLine: 5
-    stopIndex: 1
-  - subtitle: The Business layer builds the new Order.
+  - subtitle: The Controller does not decide the rules. It asks the Model to place
+      the order.
+    codeLine: 3
+    stopIndex: 2
+  - subtitle: The Model holds the data and the rules. It builds the Order and checks
+      it is valid.
     codeLine: 6
-    stopIndex: 1
-  - subtitle: The Business layer never touches the database. It asks the Data Access
-      layer to save the order.
+    stopIndex: 2
+  - subtitle: The Model stores the order.
     codeLine: 7
     stopIndex: 2
-  - subtitle: The Data Access layer writes the order to the database.
-    codeLine: 10
-    stopIndex: 3
-  - subtitle: The result travels back up the same path, one layer at a time.
+  - subtitle: The Model returns the order to the Controller.
     codeLine: 8
     stopIndex: 1
-  - subtitle: The Presentation layer shows Order confirmed. The request is complete.
-    codeLine: 3
+  - subtitle: The Controller chooses which View shows the result and passes the order
+      to it.
+    codeLine: 4
+    stopIndex: 3
+  - subtitle: The View only displays data. It makes no decisions.
+    codeLine: 9
+    stopIndex: 3
+  - subtitle: The user sees the confirmation. The request is complete.
+    codeLine: 10
     stopIndex: 0
   parts:
-  - objectName: Slab_Presentation
-    title: Presentation layer
+  - objectName: UserPhone
+    title: The user
+    colour: {r: 0.35686275, g: 0.39607844, b: 0.4509804, a: 1}
+    summary: Where the request starts and ends.
+    represents: The person using the app.
+    changesWhen: A new kind of device is supported.
+    example: Tapping Place order.
+  - objectName: "ControllerBlock\t"
+    title: Controller
     colour: {r: 0.23137255, g: 0.50980395, b: 0.8392157, a: 1}
-    summary: Takes input from the user and shows results.
-    represents: The screen the customer sees.
-    changesWhen: A page design changes.
-    example: The Place order button and the confirmation message.
-  - objectName: Slab_Business
-    title: Business layer
-    colour: {r: 0.49411765, g: 0.35686275, b: 0.76862746, a: 1}
-    summary: Holds the shop's rules, like checking the quantity.
-    represents: The decisions of the system.
-    changesWhen: A rule changes, like a new discount.
-    example: Rejecting an order with quantity 0.
-  - objectName: "Slab_DataAccess\t"
-    title: Data Access layer
+    summary: Receives the request and coordinates the work.
+    represents: The traffic coordinator of the app.
+    changesWhen: A new action or page flow is added.
+    example: Passing the order to the Model, then choosing which View to show.
+  - objectName: ModelBlock
+    title: Model
     colour: {r: 0.24705882, g: 0.6392157, b: 0.49803922, a: 1}
-    summary: Reads and writes data for the layers above.
-    represents: The go-between for the database.
-    changesWhen: The database changes, like SQL Server to PostgreSQL.
-    example: Saving a new order as a row.
-  - objectName: DB_Drum
-    title: Database
-    colour: {r: 0.8784314, g: 0.5411765, b: 0.23529412, a: 1}
-    summary: Stores the data permanently.
-    represents: The shop's saved orders.
-    changesWhen: A new column is added.
-    example: The Orders table.
+    summary: Holds the data and the shop's rules.
+    represents: What the app knows and decides.
+    changesWhen: A rule or the data changes
+    example: Checking the quantity and storing the order.
+  - objectName: ViewScreen
+    title: View
+    colour: {r: 0.49411765, g: 0.35686275, b: 0.76862746, a: 1}
+    summary: Displays information to the user.
+    represents: What the user sees.
+    changesWhen: The page design changes.
+    example: The Order confirmed page.
   - objectName: Packet
     title: Data packet
     colour: {r: 0.101960786, g: 0.654902, b: 0.7882353, a: 1}
-    summary: Carries the request down and the answer back up.
+    summary: Carries the request and the result between the parts.
     represents: A message between parts of the system.
-    changesWhen: 'Its contents change at each step: first the request, then the response.'
-    example: The Place order request.
+    changesWhen: Its contents change as the request moves through.
+    example: The Place order request, then the order result.
   codeData: '1|OrdersController.cs|PlaceOrder(OrderRequest req)|The controller receives
     the Place order request.
 

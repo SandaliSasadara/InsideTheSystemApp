@@ -964,7 +964,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.8, z: -8.5}
+  m_LocalPosition: {x: 0, y: -0.3, z: -8.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3084,7 +3084,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b70755a38b25064593f2d0a00c3112d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StepController
-  lesson: {fileID: 11400000, guid: 7063c292d6fcb8e45a3ca4be40ad4af2, type: 2}
+  lesson: {fileID: 11400000, guid: fae8fcd78c28a8441ae6cd13c94893dc, type: 2}
   packet: {fileID: 966146600}
   codePanel: {fileID: 862299916}
   subtitle: {fileID: 1671515294}
@@ -5314,7 +5314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f18e23a740b877046b15a6489a0c2dcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartCardController
-  lesson: {fileID: 11400000, guid: 7063c292d6fcb8e45a3ca4be40ad4af2, type: 2}
+  lesson: {fileID: 11400000, guid: fae8fcd78c28a8441ae6cd13c94893dc, type: 2}
   card: {fileID: 247966927}
   dot: {fileID: 2074111075}
   title: {fileID: 1236868215}
