@@ -15,9 +15,17 @@ public class PartCardController : MonoBehaviour
     public TMP_Text body;
     public TMP_Text moreLabel;
     public Camera cam;
+    public Button moreButton;
+    public Button closeButton;
 
     PartData current;
     bool expanded;
+
+    void Start()
+{
+    if (moreButton != null) moreButton.onClick.AddListener(ToggleMore);
+    if (closeButton != null) closeButton.onClick.AddListener(Close);
+}
 
     void Update()
     {
