@@ -78,32 +78,31 @@ MonoBehaviour:
     represents: A message between parts of the system.
     changesWhen: Its contents change as the request moves through.
     example: The Place order request, then the order result.
-  codeData: '1|OrdersController.cs|PlaceOrder(OrderRequest req)|The controller receives
+  codeData: '1|OrdersController.cs|[HttpPost]|Marks this as the method that handles
     the Place order request.
 
-    2|OrdersController.cs|var order = _service.Place(req);|It
-    hands the request to the business layer.
+    2|OrdersController.cs|IActionResult Place(OrderForm
+    form)|The controller receives the request.
 
-    3|OrdersController.cs|return Ok(order);|It
-    sends the confirmation back to the user.
+    3|OrdersController.cs|var order
+    = _shop.PlaceOrder(...);|It asks the model to place the order.
 
-    4|OrderService.cs|Order Place(OrderRequest
-    req)|The business layer starts placing the order.
+    4|OrdersController.cs|return
+    View("Confirmation", order);|It picks the view and passes the order to it.
 
-    5|OrderService.cs|if (req.Quantity
-    <= 0) throw ...|Stops the order if the quantity is 0 or less.
+    5|Shop.cs|Order
+    PlaceOrder(int productId, int qty)|The model starts placing the order.
 
-    6|OrderService.cs|var
-    order = new Order(...);|Creates the new order.
+    6|Shop.cs|var
+    order = new Order(productId, qty);|It builds the order and applies the rules.
 
-    7|OrderService.cs|_repo.Save(order);|Asks
-    the data layer to save it.
+    7|Shop.cs|_orders.Add(order);|It
+    stores the order.
 
-    8|OrderService.cs|return order;|Returns the finished
-    order.
+    8|Shop.cs|return order;|It returns the order to the controller.
 
-    9|OrderRepository.cs|void Save(Order o)|The data layer receives the
-    order to save.
+    9|Confirmation.cshtml|<h2>Order
+    @Model.Id confirmed</h2>|The view shows the confirmation.
 
-    10|OrderRepository.cs|_db.Orders.Add(o); _db.SaveChanges();|Writes
-    the order into the database.'
+    10|Confirmation.cshtml|<p>@Model.Quantity
+    item(s) ordered</p>|It shows how many items were ordered.'

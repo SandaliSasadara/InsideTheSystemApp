@@ -80,7 +80,7 @@ public class PartCardController : MonoBehaviour
 
     void Refresh()
     {
-        string hex = ColorUtility.ToHtmlStringRGB(current.colour);
+        string hex = ColorUtility.ToHtmlStringRGB(Color.Lerp(current.colour, Color.white, 0.55f));
         string Label(string s) => "<color=#" + hex + "><size=70%><b>" + s + "</b></size></color>\n";
 
         if (!expanded)

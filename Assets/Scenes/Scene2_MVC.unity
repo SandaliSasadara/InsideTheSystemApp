@@ -2122,7 +2122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c194f59b132396847ac14daf213e72c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodePanel
-  lesson: {fileID: 11400000, guid: 7063c292d6fcb8e45a3ca4be40ad4af2, type: 2}
+  lesson: {fileID: 11400000, guid: fae8fcd78c28a8441ae6cd13c94893dc, type: 2}
   text: {fileID: 1638474103}
 --- !u!1 &919437054
 GameObject:
