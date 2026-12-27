@@ -12,6 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22a7556d866699d4eac82557effffeed, type: 3}
   m_Name: Scene2_Quiz
   m_EditorClassIdentifier: Assembly-CSharp::Quiz
-  title: 
-  saveKey: Scene1_Best
-  questionData: 
+  title: MVC
+  saveKey: Scene2_Best
+  questionData: 'After the order is saved, which component decides which page to
+    show?|Model|View|Controller|Database|C|The Controller chooses the View.
+
+    The
+    shop adds a rule: at most 10 items per order. Where does the rule go?|View|Model|Controller
+    only|The user''s phone|B|Rules belong in the Model, so every caller gets the
+    same check.
+
+    In which order does a request pass through the parts?|Controller,
+    Model, Controller, View|View, Model, Controller, Controller|Model, View, Controller,
+    Model|Controller, View, Model, Controller|A|The Controller coordinates both ways:
+    it asks the Model, then passes the result to the View.
+
+    Marketing wants
+    a new design for the confirmation page. Which component should change?|Model|View|Controller|All
+    three|B|Only the View changes, which is the benefit of separating the parts.
+
+    A
+    controller method now has 80 lines of discount calculations. What is wrong?|Nothing
+    is wrong|The rules are in the Controller, so they should move to the Model|The
+    code should move to the View|The code should move to the database|B|The Controller
+    should coordinate, not hold business rules.'
