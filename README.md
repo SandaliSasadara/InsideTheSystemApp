@@ -30,15 +30,5 @@ Not working yet: the AR camera background is black, the detected surface is not 
 - The final look: a centred Home screen, a cleaner MVC diagram, a better quiz page, back buttons, sounds and animations.
 - Testing with undergraduate students, and a review of the content by a lecturer.
 
-## Screenshots (real Android phone)
 
-| Home | MVC lesson | Quiz |
-|------|-----------|------|
-| ![Home](docs/phone-home.jpg) | ![MVC](docs/phone-mvc-lesson.jpg) | ![Quiz](docs/phone-quiz.jpg) |
-
-| AR, layered architecture | AR, MVC |
-|--------------------------|---------|
-| ![AR layered](docs/phone-ar-layered.jpg) | ![AR MVC](docs/phone-ar-mvc.jpg) |
-
-The AR screenshots show the black camera background that I am fixing.
 
